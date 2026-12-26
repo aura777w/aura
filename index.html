@@ -208,11 +208,43 @@
             z-index: 0;
         }
     </style>
+<style id="dock-style">
+#dock{position:fixed;inset:auto 8px calc(8px + env(safe-area-inset-bottom)) 8px;z-index:40;display:flex;justify-content:space-around;padding:8px;border-radius:999px;background:#fffffff2;border:1px solid #fbcfe8;box-shadow:0 4px 18px #7e22ce22}
+#dock a{color:#581c87;font:700 13px Tajawal,sans-serif;padding:6px 8px}
+@media(min-width:1024px){#dock{display:none}}
+@media(max-width:1023px){body{padding-bottom:76px}}
+.dust{display:none}
+</style>
+<style>
+#gear{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:55;order:0}
+nav.sticky{padding-left:58px!important}
+html.night{color-scheme:dark}
+html.night body{background:#160424!important;color:#f5e9ff!important}
+html.night :is(.glass-panel,[class*="bg-white"],[class*="bg-purple-50"],[class*="bg-pink-50"],[class*="bg-pink-100"],[class*="bg-purple-100"],[class*="bg-rose-50"],#gear,#dock,#prefs,#privacy,#account){background:#2a0a42!important;border-color:#cb9b5166!important;color:#f5e9ff}
+html.night :is([class~="from-pink-50"],[class~="from-pink-100"],[class~="from-purple-50"],[class~="from-purple-100"]){background:linear-gradient(160deg,#2a0a42,#1a042c)!important}
+html.night :is([class*="text-purple-9"],[class*="text-purple-8"],#dock a){color:#f5e9ff!important}
+html.night :is([class*="text-purple-7"],[class*="text-purple-6"]){color:#d8b4fe!important}
+html.night :is(button,a)[class*="from-amber-4"]{color:#1e0536!important}
+html.night :is(input,textarea,select){background:#1a042c!important;color:#fff!important}
+</style>
+<style>
+@media(max-width:1023px){
+#mobileMenuBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:54px;z-index:55;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+nav.sticky{padding-left:104px!important}
+}
+</style>
 </head>
 <body class="antialiased selection:bg-pink-200 selection:text-purple-900 relative">
 
     <!-- Animated Starry & Sparkle Background Canvas -->
-    <canvas id="starfield"></canvas>
+    <nav id="dock" aria-label="تنقل سريع"><a href="#wheel-section">العجلة</a><a href="#reading-section">قراءة</a><a href="#three-questions-section">أسئلة</a><a href="#future-husband-section">الزوج</a><a href="#arcana-matrix-section">أركانا</a></nav>
+<button type="button" aria-label="الإعدادات" onclick="document.getElementById('prefs').showModal()" id="gear" class="w-10 h-10 rounded-full bg-white border border-pink-200 text-xl shadow-sm">⚙️</button>
+<button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-pink-100/80 text-purple-800 hover:bg-pink-200 transition" aria-label="القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+<canvas id="starfield"></canvas>
 
     <!-- Navigation Bar -->
     <nav class="sticky top-0 z-50 glass-panel border-b border-pink-200/60 px-4 py-3 transition-all">
@@ -251,11 +283,7 @@
                 </button>
 
                 <!-- Mobile Menu Toggle -->
-                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-pink-100/80 text-purple-800 hover:bg-pink-200 transition" aria-label="القائمة">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
+                
             </div>
         </div>
 
@@ -275,7 +303,9 @@
     <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 pb-24">
 
         <!-- 1. HERO SECTION -->
-        <section id="hero" class="pt-10 md:pt-14 pb-6 text-center relative">
+        
+
+<section id="hero" class="pt-10 md:pt-14 pb-6 text-center relative">
             <!-- Floating Mystical Art Cards -->
             <div class="hidden xl:block absolute top-10 right-8 animate-float opacity-90">
                 <div class="w-24 h-36 rounded-2xl tarot-back-pattern shadow-xl transform rotate-12 flex items-center justify-center p-2">
@@ -306,6 +336,51 @@
                 اكتشفي رسائل النجوم <br>
                 <span class="text-gold-gradient">وأسرار بطاقات التاروت وأركانا</span>
             </h1>
+<section id="wheel-section" aria-label="عجلة الأركانا">
+<style>
+#wheel-section{margin:16px auto;max-width:360px;border-radius:180px 180px 24px 24px;padding:28px 12px 16px;text-align:center;color:#fae8ff;background:radial-gradient(circle at 50% 38%,#6b21a8,#1e0536 68%);border:2px solid #cb9b51;overflow:hidden;position:relative;z-index:1}
+#wheel{position:relative;width:min(56vw,230px);aspect-ratio:1;margin:14px auto;border-radius:50%;border:1px solid #f6e27f;box-shadow:0 0 60px #c026d388,inset 0 0 50px #000a;transition:transform 4s cubic-bezier(.12,.7,.1,1)}
+#wheel span{position:absolute;inset:0;text-align:center;padding-top:6px;font:700 11px Amiri,serif;color:#f6e27f;pointer-events:none}
+#wheelBox{position:relative;display:inline-block}
+#wheelBox:before{content:"▼";position:absolute;top:4px;left:50%;translate:-50%;z-index:2;font-size:28px;color:#fff;text-shadow:0 0 12px #fde047}
+#spin{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(#fef9c3,#eab308);color:#3b0764;font:700 16px Amiri,serif;cursor:pointer;box-shadow:0 0 40px #fde047aa}
+#spin:disabled{cursor:default}
+#omen{min-height:64px;font-size:14px;max-width:460px;margin:auto;line-height:1.9}
+#omen b{display:block;font:700 24px Amiri,serif;color:#f6e27f}
+.dust{position:fixed;z-index:90;pointer-events:none;color:#eab308;animation:dust .8s forwards}
+@keyframes dust{to{opacity:0;transform:translateY(24px) scale(.3)}}
+@media(prefers-reduced-motion:reduce){#wheel{transition:none}.dust{display:none}}
+</style>
+<h2 class="font-serif text-2xl font-bold">دوّري عجلة القدر</h2>
+<p class="mt-2">ورقة واحدة تحمل رسالة يومكِ، مجاناً</p>
+<div id="wheelBox"><div id="wheel"></div><button type="button" id="spin">دوّري</button></div>
+<p id="omen" aria-live="polite"></p>
+</section>
+<script>
+(() => {
+const A = 'الأحمق:ابدئي بخطوة ولو ما تعرفين آخر الطريق|الساحر:عندكِ الأدوات، استعمليها|الكاهنة:اسمعي حدسكِ قبل كلام الناس|الإمبراطورة:اعتني بنفسكِ وبما تزرعين|الإمبراطور:رتّبي أموركِ وخذي القرار|الحبر:اسألي شخصاً صاحب خبرة|العشّاق:اختاري بقلبكِ وعقلكِ سوا|العربة:ركّزي على هدف واحد|القوة:الهدوء أقوى من العصبية|الناسك:خذي وقتاً لوحدكِ وفكّري|عجلة الحظ:التغيير جاي، خليكِ مرنة|العدالة:كوني صادقة ويا نفسكِ|المعلّق:شوفي الموضوع من زاوية ثانية|الموت:شي ينتهي حتى يبدأ غيره|الاعتدال:الوسط هو طريقكِ اليوم|الشيطان:انتبهي لعادة مقيّدتكِ|البرج:مفاجأة تكشف الحقيقة|النجمة:الأمل قريب، لا تطفينه|القمر:مو كلشي مثل ما يبين|الشمس:يوم للفرح والوضوح|الحساب:وقت المراجعة والمسامحة|العالم:دورة تكتمل، احتفلي بإنجازكِ'.split('|').map(x => x.split(':'));
+const w = document.getElementById('wheel'), b = document.getElementById('spin'), o = document.getElementById('omen');
+w.style.background = 'repeating-conic-gradient(from -8.18deg,#3b0764 0 16.36deg,#581c87 0 32.72deg)';
+A.forEach((c, i) => { const t = document.createElement('span'); t.textContent = i; t.style.transform = `rotate(${i * 360 / 22}deg)`; w.append(t); });
+const key = 'aura_daily', today = new Date().toDateString();
+const show = i => { o.innerHTML = `<b>${A[i][0]}</b>${A[i][1]}`; b.disabled = true; b.textContent = 'باجر'; };
+const land = i => w.style.transform = `rotate(${1800 - i * 360 / 22}deg)`;
+try { const v = JSON.parse(localStorage.getItem(key)); if (v?.d === today && A[v.i]) { land(v.i); show(v.i); } } catch {}
+b.onclick = () => {
+  const i = Math.floor(Math.random() * 22);
+  b.disabled = true; o.textContent = 'العجلة تدور…'; land(i);
+  setTimeout(() => show(i), matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 4100);
+  try { localStorage.setItem(key, JSON.stringify({d: today, i})); } catch {}
+};
+let last = 0;
+addEventListener('pointermove', e => {
+  if (Date.now() - last < 70) return; last = Date.now();
+  const d = document.createElement('i'); d.className = 'dust'; d.textContent = '✦';
+  d.style.cssText = `left:${e.clientX}px;top:${e.clientY}px`;
+  document.body.append(d); setTimeout(() => d.remove(), 800);
+});
+})();
+</script>
 
             <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-purple-800/85 leading-relaxed mb-8 font-medium">
                 ابدئي مجاناً بقراءة طاقتكِ الحالية وخريطتكِ الفلكية، وافتحي جميع القراءات المعمقة وقراءة الثلاثة أسئلة وزوج المستقبل وخريطة أركانا المفصلة مدى الحياة مقابل <strong>5,000 دينار عراقي فقط</strong>!
@@ -884,7 +959,7 @@
         </div>
     </div>
 
-    <!-- VIP UNLOCK & PAYMENT MODAL (5,000 IQD - MASTERCARD & ASIACELL) -->
+    <!-- VIP UNLOCK & PAYMENT MODAL (5,000 IQD - SUPERQI) -->
     <div id="vipUnlockModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/75 backdrop-blur-md">
         <div class="glass-panel bg-white max-w-lg w-full rounded-3xl p-6 sm:p-8 gold-border relative shadow-2xl max-h-[92vh] overflow-y-auto">
             <button id="closeVipModalBtn" onclick="closeVipModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-pink-100 text-purple-900 flex items-center justify-center hover:bg-pink-200 font-bold transition cursor-pointer">✕</button>
@@ -909,57 +984,19 @@
 
             <!-- Payment Methods -->
             <div class="space-y-4">
-                <!-- Method 1: MasterCard (Choose 5,000 IQD, enter customer MasterCard number, click Pay; owner's MasterCard stays completely hidden from public) -->
-                <div class="p-4 rounded-2xl bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-300">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="font-bold text-purple-950 text-sm">💳 الطريقة الأولى: الدفع عبر الماستر كارد</span>
-                        <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">الباقة المختارة: 5,000 د.ع</span>
-                    </div>
-
-                    <!-- Package Selection (5,000 IQD) -->
-                    <label class="flex items-center justify-between p-2.5 mb-2.5 rounded-xl bg-white border-2 border-purple-500 cursor-pointer">
-                        <div class="flex items-center gap-2">
-                            <input type="radio" name="masterPackageSelect" id="masterPackage5000" value="5000" checked class="accent-purple-600 w-4 h-4">
-                            <span class="text-xs font-bold text-purple-950">باقة أورا VIP الشاملة</span>
-                        </div>
-                        <span class="text-xs font-extrabold text-purple-800">5,000 دينار عراقي (دفعة واحدة)</span>
-                    </label>
-
-                    <!-- Customer MasterCard Input + Pay Button -->
-                    <div class="space-y-2">
-                        <input type="text" id="customerMasterCardInput" inputmode="numeric" maxlength="19" placeholder="أدخلي رقم بطاقة الماستر كارد الخاصة بكِ (مثال: 52xx xxxx xxxx xxxx)"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-purple-300 text-xs sm:text-sm font-bold text-purple-950 text-center tracking-wider focus:outline-none focus:border-purple-600" dir="ltr">
-                        <button type="button" id="verifyMasterPaymentBtn" class="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-amber-500 via-pink-500 to-purple-600 text-white font-extrabold text-sm shadow-md hover:shadow-lg hover:scale-[1.01] transition inline-flex items-center justify-center gap-2 cursor-pointer">
-                            <span>💳</span>
-                            <span>دفع (5,000 د.ع)</span>
-                        </button>
-                    </div>
-
-                    <!-- Hidden Owner Card Holders (Never visible to customers) -->
-                    <div id="masterAccountDetailsBox" class="hidden">
-                        <span id="ownerMasterNumberDisplay" class="hidden"></span>
-                        <button type="button" id="copyMasterCardBtn" class="hidden"></button>
-                    </div>
-                    <a id="masterPayActionBtn" href="javascript:void(0)" class="hidden"></a>
-                    <p id="payLinkNotice" class="hidden"></p>
+                <!-- SuperQi manual transfer -->
+                <div class="p-4 rounded-2xl bg-purple-50 border border-purple-300 text-right space-y-2 text-sm text-purple-950">
+                    <p class="font-bold">الدفع عبر سوبر كي (5,000 د.ع)</p>
+                    <p>١. حوّلي المبلغ إلى: <strong id="superQiTarget" dir="ltr" class="select-all"></strong></p>
+                    <p>٢. اضغطي الزر وأرسلي صورة الإيصال على تيك توك. </p>
+                    <p>٣. نرسل لكِ رمز التفعيل خلال ساعتين إلى 3 ساعات بعد التأكد من وصول المبلغ.</p>
+                    <button type="button" id="superQiSendBtn" class="w-full py-3 rounded-2xl bg-purple-800 text-white font-extrabold">حوّلت المبلغ، أرسلي الإيصال</button>
                 </div>
 
-                <!-- Method 2: Asiacell Balance Card (5,000 IQD) -->
-                <div class="p-4 rounded-2xl bg-rose-50/90 border border-rose-300">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="font-bold text-rose-950 text-sm">📱 الطريقة الثانية: رصيد آسياسيل (5,000)</span>
-                        <span class="text-xs bg-rose-600 text-white px-2.5 py-0.5 rounded-full font-bold">Asiacell</span>
-                    </div>
-                    <p class="text-xs text-rose-800 mb-3 leading-relaxed">
-                        اكتبي <strong>رقم كارت تعبئة آسياسيل (14 رقماً)</strong> فئة 5,000 دينار واضغطي دفع للتحقق الفوري:
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input type="tel" id="asiacellPinInput" maxlength="16" inputmode="numeric" placeholder="أدخلي رقم كارت الرصيد (14 رقماً)" 
-                            class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-rose-300 text-sm font-bold text-purple-950 text-center tracking-widest focus:outline-none focus:border-rose-500" dir="ltr">
-                        <button type="button" id="payAsiacellBtn" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs sm:text-sm hover:bg-rose-700 transition cursor-pointer whitespace-nowrap">
-                            💳 دفع بالرصيد
-                        </button>
-                    </div>
+                <div class="p-4 rounded-2xl border border-purple-300 text-center space-y-2 text-sm text-purple-950">
+                    <p class="font-bold">عندكِ رمز التفعيل؟</p>
+                    <input id="codeInput" inputmode="numeric" maxlength="4" dir="ltr" aria-label="رمز التفعيل" placeholder="رمز من 4 أرقام" class="w-full p-2 rounded-xl border border-purple-300 text-center">
+                    <button type="button" id="codeBtn" class="w-full py-2 rounded-full bg-purple-800 text-white font-bold">فعّلي</button>
                 </div>
 
                 <!-- Pending Payment Status Box -->
@@ -976,7 +1013,7 @@
 
                 <!-- Owner Secret Access & Payment Verification Panel -->
                 <div class="pt-3 border-t border-pink-100 text-center">
-                    <button type="button" id="toggleOwnerLoginBtn" class="text-[11px] text-purple-400 hover:text-purple-700 underline cursor-pointer">
+                    <button type="button" id="toggleOwnerLoginBtn" hidden class="text-[11px] text-purple-400 hover:text-purple-700 underline cursor-pointer">
                         دخول المالكة
                     </button>
                     <div id="ownerLoginBox" class="hidden mt-3 p-3 rounded-2xl bg-purple-950 text-purple-100 space-y-2 text-right">
@@ -1001,14 +1038,7 @@
                                 </div>
                             </div>
 
-                            <!-- MasterCard Settings -->
-                            <div class="space-y-1.5">
-                                <label class="block text-[11px] text-amber-200">رقم بطاقة الماستر كارد للتحويل (أو رابط الدفع):</label>
-                                <input type="text" id="cfgMasterCard" placeholder="مثال: 5217 xxxx xxxx xxxx" class="w-full px-3 py-1.5 rounded-xl bg-purple-900 border border-purple-700 text-xs text-white" dir="ltr">
-                                <label class="block text-[11px] text-amber-200">اسم المستلم الظاهر للزبونة:</label>
-                                <input type="text" id="cfgBeneficiary" placeholder="أورا وميض" class="w-full px-3 py-1.5 rounded-xl bg-purple-900 border border-purple-700 text-xs text-white">
-                                <button type="button" id="saveOwnerConfigBtn" class="w-full py-1.5 rounded-xl bg-emerald-500 text-white font-bold text-xs cursor-pointer">حفظ الإعدادات للمتجر</button>
-                            </div>
+                            
                         </div>
                     </div>
                 </div>
@@ -1040,14 +1070,23 @@
                 منصة التاروت والخرائط الفلكية ومصفوفة أركانا • صُممت بكل حب وإلهام روحاني ✨
             </p>
         </div>
+        <p class="text-xs text-purple-700 mt-3 px-4">القراءات في هذا الموقع للترفيه فقط، وليست نصيحة طبية أو قانونية أو مالية.</p>
+        <button type="button" class="underline text-xs text-purple-700 mt-2" onclick="document.getElementById('privacy').showModal()">سياسة الخصوصية</button>
     </footer>
+    <dialog id="privacy" class="max-w-lg rounded-2xl p-6 text-right text-sm leading-8 text-purple-950">
+        <h2 class="font-serif text-2xl font-bold">سياسة الخصوصية</h2>
+        <p><b>ما نحفظه:</b> حالة الاشتراك وإعداداتكِ، وكلها داخل متصفحكِ فقط. ما ترسلينه لنا على تيك توك يبقى بالمحادثة. يحمّل الموقع خطوطاً وأدوات من خدمات خارجية.</p>
+        <p><b>من يطّلع:</b> إدارة الموقع. لا نبيع بياناتكِ.</p>
+        <p><b>الحذف:</b> امسحي بيانات المتصفح، ولحذف المحادثة راسلينا على تيك توك.</p>
+        <form method="dialog"><button class="underline">إغلاق</button></form>
+    </dialog>
 
     <!-- Application Logic & Complete 78-Card Deck + Custom SVG Art Generator + Arcana + Astrology + VIP Access -->
     <script>
         // ==========================================
         // 0. VIP ACCESS & PAYMENT STATE
         // ==========================================
-        const OWNER_SECRET_KEY = "777rany";
+        
         let isVipUnlocked = localStorage.getItem('aura_vip_unlocked') === 'true';
         let isOwnerLoggedIn = localStorage.getItem('aura_owner_mode') === 'true';
 
@@ -1132,56 +1171,17 @@
             }
         });
 
-        // Pay via Asiacell Balance (5,000 IQD) -> Submits for Verification (Prevents fake numbers)
-        document.getElementById('payAsiacellBtn')?.addEventListener('click', async () => {
-            const pinInput = document.getElementById('asiacellPinInput');
-            const msg = document.getElementById('vipCodeMsg');
-            const pin = pinInput ? pinInput.value.replace(/\s+/g, '').trim() : '';
-
-            if (!/^\d{13,16}$/.test(pin)) {
-                if (msg) {
-                    msg.textContent = "⚠️ يرجى إدخال رقم كارت تعبئة رصيد آسياسيل الصحيح (14 رقماً)";
-                    msg.className = "text-xs font-bold text-rose-600 block text-center";
-                }
-                return;
-            }
-
-            if (typeof window.submitPaymentForReview === 'function') {
-                await window.submitPaymentForReview('رصيد آسياسيل (5,000 د.ع)', pin);
-            }
-        });
-
         // Owner Secret Login & Settings
         document.getElementById('toggleOwnerLoginBtn')?.addEventListener('click', () => {
             document.getElementById('ownerLoginBox')?.classList.toggle('hidden');
         });
 
-        document.getElementById('ownerLoginSubmitBtn')?.addEventListener('click', () => {
-            const secretVal = document.getElementById('ownerSecretInput')?.value.trim();
+        document.getElementById('ownerLoginSubmitBtn')?.addEventListener('click', async () => {
             const msg = document.getElementById('vipCodeMsg');
-            if (secretVal === OWNER_SECRET_KEY) {
-                isOwnerLoggedIn = true;
-                isVipUnlocked = true;
-                localStorage.setItem('aura_owner_mode', 'true');
-                localStorage.setItem('aura_vip_unlocked', 'true');
-                if (typeof window.syncVipToCloud === 'function') {
-                    window.syncVipToCloud(true, true);
-                }
-                document.getElementById('ownerSettingsPanel')?.classList.remove('hidden');
-                updateVipUIState();
-                if (typeof window.loadOwnerPendingPayments === 'function') {
-                    window.loadOwnerPendingPayments();
-                }
-                if (msg) {
-                    msg.textContent = "👑 تم تفعيل وضع المالكة وفتح جميع الباقات لكِ بالكامل!";
-                    msg.className = "text-xs font-bold text-emerald-600 block text-center";
-                }
-            } else {
-                if (msg) {
-                    msg.textContent = "❌ الرمز غير صحيح.";
-                    msg.className = "text-xs font-bold text-rose-600 block text-center";
-                }
-            }
+            try {
+                await window.ownerSignIn(document.getElementById('ownerSecretInput').value);
+                msg.textContent = "👑 تم تفعيل وضع المالكة";
+            } catch (e) { msg.textContent = "❌ ما تم الدخول: " + (e.code || e.message); }
         });
 
         if (isOwnerLoggedIn) {
@@ -2031,395 +2031,92 @@
     </script>
 
     <!-- Cloud Session Persistence, Readings Archive, Payment Verification Queue & Owner Settings Sync -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    
+<style>
+#ritual{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:16px;background:radial-gradient(circle at 50% 120%,#6b21a8,#1e0536 70%);color:#fae8ff;text-align:center;overflow:hidden}
+#ritual .fan{position:relative;width:100%;max-width:640px;height:240px}
+#ritual .pick{position:absolute;left:calc(50% - 30px);bottom:30px;width:60px;height:100px;border-radius:10px;border:1px solid #f6e27f;transform-origin:50% 260%;transform:rotate(var(--r));transition:transform .5s,box-shadow .3s;cursor:pointer}
+#ritual .pick:hover,#ritual .pick:focus-visible{transform:rotate(var(--r)) translateY(-18px)}
+#ritual .pick.on{transform:rotate(var(--r)) translateY(-44px);box-shadow:0 0 22px #fde047}
+@media(prefers-reduced-motion:reduce){#ritual .pick{transition:none}}
+</style>
+<script>
+// عدّلي هذين السطرين
+const SUPERQI_TARGET = '4192222844';
+const TIKTOK_URL = 'https://www.tiktok.com/@aura_wameed';
+document.getElementById('superQiTarget').textContent = SUPERQI_TARGET;
+document.getElementById('superQiSendBtn').addEventListener('click', () => {
+  navigator.clipboard?.writeText('حوّلت 5,000 د.ع، هذه صورة الإيصال.').catch(() => {});
+  window.open(TIKTOK_URL, '_blank', 'noopener');
+});
 
-        const customFirebaseConfig = {
-            apiKey: "AIzaSyDmMGVyQS0LhC76-h-U-i2Bq7YJx9z3JHQ",
-            authDomain: "aura-wameed.firebaseapp.com",
-            projectId: "aura-wameed",
-            storageBucket: "aura-wameed.firebasestorage.app",
-            messagingSenderId: "47195226731",
-            appId: "1:47195226731:web:ed7c7987e0a20c5b25672e",
-            measurementId: "G-CWSRC03XZC"
-        };
+// طقس اختيار البطاقات باليد قبل القراءة
+(() => {
+  const btn = document.getElementById('drawCardsBtn');
+  let done = false;
+  document.addEventListener('click', e => {
+    if (!btn.contains(e.target)) return;
+    if (done) { done = false; return; }
+    e.stopImmediatePropagation();
+    const need = spreadConfigs[selectedSpread].count;
+    const box = document.createElement('div');
+    box.id = 'ritual'; box.setAttribute('role', 'dialog');
+    box.innerHTML = '<p class="font-serif text-3xl">خذي نفساً، وفكّري بسؤالكِ</p><p class="left"></p><div class="fan"></div><button type="button" class="underline">إلغاء</button>';
+    const left = box.querySelector('.left');
+    const say = n => left.textContent = 'اختاري ' + n + ' من البطاقات';
+    say(need);
+    let n = 0;
+    for (let i = 0; i < 17; i++) {
+      const c = document.createElement('button');
+      c.type = 'button'; c.className = 'pick tarot-back-pattern';
+      c.setAttribute('aria-label', 'بطاقة ' + (i + 1));
+      c.style.setProperty('--r', (i - 8) * 4.5 + 'deg');
+      c.onclick = () => {
+        if (c.classList.contains('on') || n >= need) return;
+        c.classList.add('on'); say(need - ++n);
+        if (n === need) setTimeout(() => { if (box.isConnected) { box.remove(); done = true; btn.click(); } }, 700);
+      };
+      box.querySelector('.fan').append(c);
+    }
+    box.lastChild.onclick = () => box.remove();
+    document.body.append(box);
+  }, true);
+})();
+</script>
+<script>window.saveReadingToFirestore = async () => {};</script>
 
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : customFirebaseConfig;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'aura-wameed';
+    <dialog id="prefs" class="rounded-2xl p-6 w-72 text-right text-purple-950 space-y-4">
+  <h2 class="font-serif text-2xl font-bold">الإعدادات</h2>
+  <label class="flex justify-between">الوضع الليلي <input type="checkbox" id="prefNight"></label>
+  <label class="flex justify-between">خط أكبر <input type="checkbox" id="prefBig"></label>
+  <label class="flex justify-between">إيقاف النجوم المتحركة <input type="checkbox" id="prefStars"></label>
+  <button type="button" class="block underline" onclick="prefs.close();document.getElementById('privacy').showModal()">سياسة الخصوصية</button>
+  <form method="dialog"><button class="w-full py-2 rounded-full bg-purple-800 text-white font-bold">تم</button></form>
+</dialog>
+<script>
+(() => {
+  let v = {};
+  try { v = JSON.parse(localStorage.getItem('aura_prefs')) || {}; } catch {}
+  const big = document.getElementById('prefBig'), stars = document.getElementById('prefStars'), night = document.getElementById('prefNight');
+  const apply = () => {
+    document.documentElement.classList.toggle('night', night.checked);
+    document.documentElement.style.fontSize = big.checked ? '18px' : '';
+    document.getElementById('starfield').style.display = stars.checked ? 'none' : '';
+    try { localStorage.setItem('aura_prefs', JSON.stringify({big: big.checked, stars: stars.checked, night: night.checked})); } catch {}
+  };
+  big.checked = !!v.big; stars.checked = !!v.stars; night.checked = !!v.night; apply();
+  big.onchange = stars.onchange = night.onchange = apply;
+})();
+</script>
 
-        if (firebaseConfig) {
-            const app = initializeApp(firebaseConfig);
-            const auth = getAuth(app);
-            const db = getFirestore(app);
 
-            let currentUserId = null;
-            let ownerSettings = {
-                paymentUrl: "",
-                beneficiary: "أورا وميض"
-            };
-
-            // دالة حفظ القراءات في قاعدة البيانات (Firebase Firestore)
-            window.saveReadingToFirestore = async (questionText, cardsText, readingType = "tarot") => {
-                try {
-                    if (!auth.currentUser) {
-                        await signInAnonymously(auth);
-                    }
-                    const activeUid = auth.currentUser?.uid || currentUserId;
-                    if (!activeUid) return;
-
-                    const readingPayload = {
-                        question: questionText || document.getElementById('userQuestion')?.value || "قراءة عامة",
-                        cards: cardsText,
-                        type: readingType,
-                        uid: activeUid,
-                        timestamp: serverTimestamp()
-                    };
-
-                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'readings'), readingPayload);
-                    console.log("تم الحفظ بنجاح!");
-                } catch (error) {
-                    console.error("خطأ في الحفظ:", error);
-                }
-            };
-
-            window.applyMasterCardDisplay = function() {
-                try {
-                    const benEl = document.getElementById('ownerBeneficiaryDisplay');
-                    const payBtn = document.getElementById('masterPayActionBtn');
-                    const masterNumEl = document.getElementById('ownerMasterNumberDisplay');
-                    const noticeEl = document.getElementById('payLinkNotice');
-                    const cfgUrlInput = document.getElementById('cfgMasterCard');
-                    const cfgBenInput = document.getElementById('cfgBeneficiary');
-
-                    if (benEl) {
-                        benEl.textContent = ownerSettings.beneficiary && String(ownerSettings.beneficiary).trim()
-                            ? String(ownerSettings.beneficiary).trim()
-                            : "أورا وميض";
-                    }
-
-                    const bottomPrivateEl = document.getElementById('ownerPrivateMasterCardBottomInput');
-                    const bottomPrivateVal = bottomPrivateEl ? String(bottomPrivateEl.value).trim() : "";
-                    const cleanVal = (ownerSettings.paymentUrl && String(ownerSettings.paymentUrl).trim())
-                        ? String(ownerSettings.paymentUrl).trim()
-                        : bottomPrivateVal;
-                    const isHttpUrl = cleanVal && /^https?:\/\//i.test(cleanVal);
-
-                    if (masterNumEl) {
-                        masterNumEl.textContent = cleanVal;
-                    }
-
-                    if (payBtn) {
-                        if (isHttpUrl) {
-                            payBtn.href = cleanVal;
-                            payBtn.target = '_blank';
-                            payBtn.rel = 'noopener noreferrer';
-                        } else {
-                            payBtn.href = 'javascript:void(0)';
-                            payBtn.removeAttribute('target');
-                        }
-                    }
-
-                    if (noticeEl) {
-                        noticeEl.classList.add('hidden');
-                    }
-
-                    if (cfgUrlInput && !cfgUrlInput.value && cleanVal) {
-                        cfgUrlInput.value = cleanVal;
-                    }
-                    if (cfgBenInput && !cfgBenInput.value && ownerSettings.beneficiary) {
-                        cfgBenInput.value = ownerSettings.beneficiary;
-                    }
-                } catch (err) {
-                    console.error('applyMasterCardDisplay error:', err);
-                }
-            };
-
-            const applyMasterCardDisplay = window.applyMasterCardDisplay;
-
-            // Verify Customer MasterCard Number -> Submit for Owner Verification upon receiving payment
-            const verifyMasterPaymentBtn = document.getElementById('verifyMasterPaymentBtn');
-            if (verifyMasterPaymentBtn) {
-                verifyMasterPaymentBtn.addEventListener('click', async () => {
-                    const cardInput = document.getElementById('customerMasterCardInput');
-                    const msg = document.getElementById('vipCodeMsg');
-                    const cardVal = cardInput ? cardInput.value.replace(/\s+/g, '').trim() : '';
-
-                    if (cardVal.length < 6) {
-                        if (msg) {
-                            msg.textContent = "⚠️ يرجى إدخال رقم بطاقة الماستر كارد الخاصة بكِ ثم الضغط على دفع";
-                            msg.className = "text-xs font-bold text-rose-600 block text-center mb-2";
-                        }
-                        return;
-                    }
-
-                    if (typeof window.submitPaymentForReview === 'function') {
-                        await window.submitPaymentForReview('ماستر كارد (5,000 د.ع)', `بطاقة الزبونة: ${cardVal}`);
-                    }
-                });
-            }
-
-            // Submit customer payment (Asiacell PIN or MasterCard info) as Pending for Owner verification
-            window.submitPaymentForReview = async (method, referenceValue) => {
-                const msg = document.getElementById('vipCodeMsg');
-                const banner = document.getElementById('pendingPaymentBanner');
-                const badgeEl = document.getElementById('pendingOrderBadge');
-                const detailsEl = document.getElementById('pendingOrderDetailsText');
-
-                const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
-                const uid = currentUserId || ('guest_' + Date.now());
-
-                if (banner && badgeEl && detailsEl) {
-                    banner.classList.remove('hidden');
-                    badgeEl.textContent = `رقم الطلب: ${orderId}`;
-                    detailsEl.textContent = `تم إرسال بيانات الدفع (${method} — ${referenceValue}) إلى إدارة أورا وميض للتحقق الفوري.`;
-                }
-                if (msg) {
-                    msg.textContent = "⏳ تم إرسال طلب الدفع للمراجعة! لا يمكن التفعيل بأرقام غير مؤكدة، وسيفتح حسابكِ فور التحقق.";
-                    msg.className = "text-xs font-bold text-amber-700 block text-center";
-                }
-
-                try {
-                    const pendingRef = doc(db, 'artifacts', appId, 'public', 'data', 'pending_payments', uid);
-                    await setDoc(pendingRef, {
-                        uid,
-                        orderId,
-                        method,
-                        referenceValue,
-                        status: 'pending',
-                        createdAt: new Date().toISOString()
-                    });
-                } catch (err) {
-                    console.error('Submit pending payment error:', err);
-                }
-            };
-
-            // Owner: Load & Approve/Reject Pending Payments
-            window.loadOwnerPendingPayments = async () => {
-                const listEl = document.getElementById('ownerPendingPaymentsList');
-                if (!listEl) return;
-                listEl.innerHTML = '<div class="text-purple-300 text-center py-2">جاري تحميل الطلبات...</div>';
-
-                try {
-                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'pending_payments');
-                    const snap = await getDocs(colRef);
-                    const pendingItems = [];
-                    snap.forEach(d => {
-                        const data = d.data();
-                        if (data && data.status === 'pending') {
-                            pendingItems.push(data);
-                        }
-                    });
-
-                    if (pendingItems.length === 0) {
-                        listEl.innerHTML = '<div class="text-purple-300 text-center py-2">لا توجد طلبات معلقة حالياً.</div>';
-                        return;
-                    }
-
-                    pendingItems.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-
-                    listEl.innerHTML = pendingItems.map(item => `
-                        <div class="p-2.5 rounded-xl bg-purple-950 border border-purple-700 space-y-1.5">
-                            <div class="flex items-center justify-between">
-                                <span class="font-bold text-amber-300">${item.orderId || 'طلب'}</span>
-                                <span class="text-[10px] text-pink-300">${item.method || ''}</span>
-                            </div>
-                            <div class="font-mono text-xs text-white bg-purple-900 px-2 py-1 rounded select-all text-center" dir="ltr">${item.referenceValue || ''}</div>
-                            <div class="flex gap-1.5 pt-1">
-                                <button type="button" onclick="window.approveCustomerPayment('${item.uid}')" class="flex-1 py-1 rounded-lg bg-emerald-500 text-white font-bold text-[11px] hover:bg-emerald-600 cursor-pointer">✅ اعتماد وتفعيل</button>
-                                <button type="button" onclick="window.rejectCustomerPayment('${item.uid}')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold text-[11px] hover:bg-rose-700 cursor-pointer">✕ رفض</button>
-                            </div>
-                        </div>
-                    `).join('');
-                } catch (err) {
-                    console.error('Load pending payments error:', err);
-                    listEl.innerHTML = '<div class="text-rose-300 text-center py-2">تعذر جلب الطلبات حالياً.</div>';
-                }
-            };
-
-            window.approveCustomerPayment = async (targetUid) => {
-                if (!targetUid) return;
-                try {
-                    const pendingRef = doc(db, 'artifacts', appId, 'public', 'data', 'pending_payments', targetUid);
-                    await setDoc(pendingRef, { status: 'approved', approvedAt: new Date().toISOString() }, { merge: true });
-
-                    const userVipRef = doc(db, 'artifacts', appId, 'users', targetUid, 'profile', 'membership');
-                    await setDoc(userVipRef, { isVip: true, unlockedAt: new Date().toISOString() }, { merge: true });
-
-                    await window.loadOwnerPendingPayments();
-                } catch (err) {
-                    console.error('Approve payment error:', err);
-                }
-            };
-
-            window.rejectCustomerPayment = async (targetUid) => {
-                if (!targetUid) return;
-                try {
-                    const pendingRef = doc(db, 'artifacts', appId, 'public', 'data', 'pending_payments', targetUid);
-                    await setDoc(pendingRef, { status: 'rejected', rejectedAt: new Date().toISOString() }, { merge: true });
-                    await window.loadOwnerPendingPayments();
-                } catch (err) {
-                    console.error('Reject payment error:', err);
-                }
-            };
-
-            document.getElementById('refreshPendingPaymentsBtn')?.addEventListener('click', () => {
-                window.loadOwnerPendingPayments();
-            });
-
-            // Sync customer VIP status to Firestore so they never pay twice
-            window.syncVipToCloud = async (vipStatus, ownerStatus = false) => {
-                if (!currentUserId) return;
-                try {
-                    const userDocRef = doc(db, 'artifacts', appId, 'users', currentUserId, 'profile', 'membership');
-                    await setDoc(userDocRef, {
-                        isVip: Boolean(vipStatus),
-                        isOwner: Boolean(ownerStatus),
-                        updatedAt: new Date().toISOString()
-                    }, { merge: true });
-                } catch (err) {
-                    console.error('Cloud membership sync error:', err);
-                }
-            };
-
-            // Save Owner Payment Link & Beneficiary
-            async function persistOwnerConfig() {
-                const newPaymentUrl = document.getElementById('cfgMasterCard')?.value.trim() || "";
-                const newBen = document.getElementById('cfgBeneficiary')?.value.trim() || "أورا وميض";
-
-                ownerSettings.paymentUrl = newPaymentUrl;
-                ownerSettings.beneficiary = newBen;
-                localStorage.setItem('aura_owner_settings', JSON.stringify(ownerSettings));
-                applyMasterCardDisplay();
-
-                const msg = document.getElementById('vipCodeMsg');
-                if (msg) {
-                    msg.textContent = "✅ تم حفظ رابط الدفع واسم المستلم وتحديثه لجميع الزبائن!";
-                    msg.className = "text-xs font-bold text-emerald-600 block text-center";
-                }
-
-                try {
-                    const cfgRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_config', 'settings');
-                    await setDoc(cfgRef, ownerSettings, { merge: true });
-                } catch (err) {
-                    console.error('Save owner config error:', err);
-                }
-            }
-
-            document.getElementById('saveOwnerConfigBtn')?.addEventListener('click', persistOwnerConfig);
-
-            // Load cached settings immediately
-            const cachedSettings = localStorage.getItem('aura_owner_settings');
-            if (cachedSettings) {
-                try {
-                    ownerSettings = { ...ownerSettings, ...JSON.parse(cachedSettings) };
-                    applyMasterCardDisplay();
-                } catch (e) {}
-            } else {
-                applyMasterCardDisplay();
-            }
-
-            // Initialize Auth & Restore Customer Session + Live Owner Settings
-            async function initCloudSession() {
-                try {
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-                } catch (err) {
-                    console.error('Auth error:', err);
-                }
-
-                onAuthStateChanged(auth, async (user) => {
-                    if (!user) return;
-                    currentUserId = user.uid;
-
-                    // Listen to live store configuration (MasterCard Payment Link)
-                    const cfgRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_config', 'settings');
-                    onSnapshot(cfgRef, (snap) => {
-                        if (snap.exists()) {
-                            ownerSettings = { ...ownerSettings, ...snap.data() };
-                            localStorage.setItem('aura_owner_settings', JSON.stringify(ownerSettings));
-                            applyMasterCardDisplay();
-                        }
-                    });
-
-                    // Listen to Customer Pending Payment Status (Auto-unlock when Owner approves!)
-                    const myPendingRef = doc(db, 'artifacts', appId, 'public', 'data', 'pending_payments', currentUserId);
-                    onSnapshot(myPendingRef, (snap) => {
-                        if (!snap.exists()) return;
-                        const pData = snap.data();
-                        const banner = document.getElementById('pendingPaymentBanner');
-                        const badgeEl = document.getElementById('pendingOrderBadge');
-                        const detailsEl = document.getElementById('pendingOrderDetailsText');
-                        const msg = document.getElementById('vipCodeMsg');
-
-                        if (pData.status === 'approved' && !isVipUnlocked) {
-                            if (banner) banner.classList.add('hidden');
-                            unlockVipSuccess();
-                        } else if (pData.status === 'rejected') {
-                            if (banner && badgeEl && detailsEl) {
-                                banner.classList.remove('hidden');
-                                badgeEl.textContent = `مرفوض (${pData.orderId || ''})`;
-                                detailsEl.textContent = "❌ تعذر التحقق من رقم الرصيد أو الوصل المدخل. يرجى التأكد من الرقم وإعادة المحاولة.";
-                            }
-                            if (msg) {
-                                msg.textContent = "❌ تم رفض عملية التحقق لعدم صحة الرقم. يرجى إدخال رقم صحيح.";
-                                msg.className = "text-xs font-bold text-rose-600 block text-center";
-                            }
-                        } else if (pData.status === 'pending' && !isVipUnlocked) {
-                            if (banner && badgeEl && detailsEl) {
-                                banner.classList.remove('hidden');
-                                badgeEl.textContent = `رقم الطلب: ${pData.orderId || ''}`;
-                                detailsEl.textContent = `طلبكِ (${pData.method || ''}) بانتظار التحقق. سيفتح حسابكِ تلقائياً فور التأكيد.`;
-                            }
-                        }
-                    });
-
-                    if (isOwnerLoggedIn && typeof window.loadOwnerPendingPayments === 'function') {
-                        window.loadOwnerPendingPayments();
-                    }
-
-                    // Restore customer's saved VIP membership automatically on return
-                    const userDocRef = doc(db, 'artifacts', appId, 'users', currentUserId, 'profile', 'membership');
-                    try {
-                        const userSnap = await getDoc(userDocRef);
-                        if (userSnap.exists()) {
-                            const data = userSnap.data();
-                            if (data.isOwner) {
-                                isOwnerLoggedIn = true;
-                                isVipUnlocked = true;
-                                localStorage.setItem('aura_owner_mode', 'true');
-                                localStorage.setItem('aura_vip_unlocked', 'true');
-                                document.getElementById('ownerLoginBox')?.classList.remove('hidden');
-                                document.getElementById('ownerSettingsPanel')?.classList.remove('hidden');
-                                updateVipUIState();
-                                if (typeof window.loadOwnerPendingPayments === 'function') {
-                                    window.loadOwnerPendingPayments();
-                                }
-                            } else if (data.isVip && !isVipUnlocked) {
-                                isVipUnlocked = true;
-                                localStorage.setItem('aura_vip_unlocked', 'true');
-                                updateVipUIState();
-                            }
-                        } else if (isVipUnlocked) {
-                            await window.syncVipToCloud(true, isOwnerLoggedIn);
-                        }
-                    } catch (err) {
-                        console.error('Restore membership error:', err);
-                    }
-                });
-            }
-
-            initCloudSession();
-        }
-    </script>
-
-    <!-- حقل خاص بالمالكة في نهاية الكود البرمجي لإدخال رقم الماستر كارد الخاص بكِ بسرية تامة دون ظهوره للناس -->
-    <div id="ownerBottomPrivateMasterField" class="hidden">
-        <input type="password" id="ownerPrivateMasterCardBottomInput" value="" placeholder="ضعي رقم الماستر كارد الخاص بكِ هنا في الكود" data-owner-master="true">
-    </div>
+<script>
+// رمز التفعيل:  
+const VIP_CODE = '2088';
+document.getElementById('codeBtn').onclick = () => {
+  if (document.getElementById('codeInput').value.trim() === VIP_CODE) unlockVipSuccess();
+  else document.getElementById('vipCodeMsg').textContent = 'الرمز غير صحيح.';
+};
+</script>
 </body>
 </html>
